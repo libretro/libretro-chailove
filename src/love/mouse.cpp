@@ -2,7 +2,6 @@
 
 #include <string>
 
-#include "libretro.h"
 #include "Types/Graphics/Point.h"
 #include "../ChaiLove.h"
 
@@ -27,13 +26,7 @@ float mouse::getY() {
 }
 
 bool mouse::isDown(int button) {
-	if (button == RETRO_DEVICE_ID_MOUSE_WHEELUP) {
-		return pntr_app_mouse_wheel(m_app) > 0;
-	}
-	else if (button == RETRO_DEVICE_ID_MOUSE_WHEELDOWN) {
-		return pntr_app_mouse_wheel(m_app) < 0;
-	}
-	else if (button < PNTR_APP_MOUSE_BUTTON_FIRST) {
+	if (button < PNTR_APP_MOUSE_BUTTON_FIRST) {
 		return false;
 	}
 	else if (button >= PNTR_APP_MOUSE_BUTTON_LAST) {
@@ -43,6 +36,12 @@ bool mouse::isDown(int button) {
 	return pntr_app_mouse_button_down(m_app, (pntr_app_mouse_button)button);
 }
 bool mouse::isDown(const std::string& button) {
+	// The mouse wheel is not a button; keep the legacy names working.
+	if (button == "wheelup" || button == "wu") {
+		return pntr_app_mouse_wheel(m_app) > 0;
+	} else if (button == "wheeldown" || button == "wd") {
+		return pntr_app_mouse_wheel(m_app) < 0;
+	}
 	return isDown(getButtonKey(button));
 }
 
@@ -53,10 +52,10 @@ int mouse::getButtonKey(const std::string& button) {
 		return PNTR_APP_MOUSE_BUTTON_RIGHT;
 	} else if (button == "middle" || button == "m") {
 		return PNTR_APP_MOUSE_BUTTON_MIDDLE;
-	} else if (button == "wheelup" || button == "wu") {
-		return RETRO_DEVICE_ID_MOUSE_WHEELUP;
-	} else if (button == "wheeldown" || button == "wd") {
-		return RETRO_DEVICE_ID_MOUSE_WHEELDOWN;
+	} else if (button == "x1") {
+		return PNTR_APP_MOUSE_BUTTON_X1;
+	} else if (button == "x2") {
+		return PNTR_APP_MOUSE_BUTTON_X2;
 	}
 
 	return -1;
@@ -70,10 +69,10 @@ std::string mouse::getButtonName(int button) {
 			return "r";
 		case PNTR_APP_MOUSE_BUTTON_MIDDLE:
 			return "m";
-		case RETRO_DEVICE_ID_MOUSE_WHEELUP:
-			return "wu";
-		case RETRO_DEVICE_ID_MOUSE_WHEELDOWN:
-			return "wd";
+		case PNTR_APP_MOUSE_BUTTON_X1:
+			return "x1";
+		case PNTR_APP_MOUSE_BUTTON_X2:
+			return "x2";
 	}
 	return "unknown";
 }

@@ -232,7 +232,7 @@ class script {
 	 *
 	 * @param x The mouse position on the x-axis.
 	 * @param y The mouse position on the y-axis.
-	 * @param button The mouse button name of which was pressed.
+	 * @param button The mouse button name of which was pressed. "l", "r", "m", "x1" or "x2".
 	 *
 	 * ### Example
 	 *
@@ -261,7 +261,7 @@ class script {
 	 *
 	 * @param x The mouse position on the x-axis.
 	 * @param y The mouse position on the y-axis.
-	 * @param button The mouse button name of which was released.
+	 * @param button The mouse button name of which was released. "l", "r", "m", "x1" or "x2".
 	 *
 	 * ### Example
 	 *

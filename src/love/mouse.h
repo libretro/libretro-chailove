@@ -45,7 +45,7 @@ class mouse {
 	/**
 	 * Checks whether a certain button is down.
 	 *
-	 * @param button The index of a button to check. 1 is the primary mouse button, 2 is the secondary mouse button and 3 is the middle button. Further buttons are mouse dependant.
+	 * @param button The index of a button to check. 1 is the primary mouse button, 2 is the secondary mouse button, 3 is the middle button, 4 and 5 are the X1 and X2 side buttons.
 	 *
 	 * @return True if the specified button is down.
 	 */
@@ -54,7 +54,7 @@ class mouse {
 	/**
 	 * Checks whether a certain button is down.
 	 *
-	 * @param button The mouse button to check. "left", "middle", "right", etc.
+	 * @param button The mouse button to check. "left", "middle", "right", "x1" or "x2". "wheelup" and "wheeldown" check the mouse wheel.
 	 *
 	 * @return True if the specified button is down.
 	 */
