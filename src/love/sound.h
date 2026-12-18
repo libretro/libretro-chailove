@@ -2,6 +2,8 @@
 #define SRC_LOVE_SOUND_H_
 
 #include "Types/Audio/SoundData.h"
+#include <memory>
+#include <string>
 #include <vector>
 #include "libretro.h"
 
@@ -28,7 +30,8 @@ class sound {
 	 *
 	 * @param filename The file name of the file to load.
 	 *
-	 * @return A new SoundData object, NULL if loading failed.
+	 * @return A new SoundData object, NULL if loading failed. It is released
+	 *   once the script no longer references it and it has finished playing.
 	 *
 	 * @code
 	 * global boom
@@ -37,13 +40,17 @@ class sound {
 	 * }
 	 *
 	 * def joystickpressed(joystick, button) {
-	 *   love.audio.play(beat)
+	 *   love.audio.play(boom)
 	 * }
 	 * @endcode
 	 */
-	Types::Audio::SoundData* newSoundData(const std::string& filename);
+	std::shared_ptr<Types::Audio::SoundData> newSoundData(const std::string& filename);
 
-	std::vector<Types::Audio::SoundData*> sounds;
+	/**
+	 * The loaded sources. Keeps sources alive while they play, even when the
+	 * script has dropped them.
+	 */
+	std::vector<std::shared_ptr<Types::Audio::SoundData>> sounds;
 
 	bool m_loaded = false;
 	retro_audio_sample_t audio_cb = NULL;

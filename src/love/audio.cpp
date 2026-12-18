@@ -1,5 +1,8 @@
 #include "audio.h"
+#include <algorithm>
+#include <memory>
 #include <string>
+#include <vector>
 #include "Types/Audio/SoundData.h"
 #include "../ChaiLove.h"
 #include "sound.h"
@@ -16,17 +19,24 @@ bool audio::play(SoundData* soundData) {
     return soundData->play();
 }
 
-SoundData* audio::newSource(const std::string& filename) {
-	SoundData* newSound = new SoundData(filename);
+std::shared_ptr<SoundData> audio::newSource(const std::string& filename) {
+	std::vector<std::shared_ptr<SoundData>>& sounds = ChaiLove::getInstance()->sound.sounds;
+
+	// Release sources the script no longer references that have finished playing.
+	sounds.erase(std::remove_if(sounds.begin(), sounds.end(),
+		[](const std::shared_ptr<SoundData>& s) {
+			return s.use_count() == 1 && !s->isPlaying();
+		}), sounds.end());
+
+	std::shared_ptr<SoundData> newSound = std::make_shared<SoundData>(filename);
 	if (newSound->isLoaded()) {
-		ChaiLove::getInstance()->sound.sounds.push_back(newSound);
+		sounds.push_back(newSound);
 		return newSound;
 	}
-	delete newSound;
-	return NULL;
+	return nullptr;
 }
 
-SoundData* audio::newSource(const std::string& filename, const std::string& type) {
+std::shared_ptr<SoundData> audio::newSource(const std::string& filename, const std::string& type) {
 	return newSource(filename);
 }
 
@@ -43,7 +53,7 @@ audio& audio::setVolume(float volume) {
 	m_volume = volume;
 
 	// Re-apply each source's volume, scaled by the new master volume.
-	for (SoundData* sound : ChaiLove::getInstance()->sound.sounds) {
+	for (const std::shared_ptr<SoundData>& sound : ChaiLove::getInstance()->sound.sounds) {
 		sound->setVolume(sound->getVolume());
 	}
 	return *this;

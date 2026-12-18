@@ -451,12 +451,12 @@ script::script(const std::string& file) {
 	chai.add(fun<bool, mouse, int>(&mouse::isDown), "isDown");
 
 	// Sound
-	chai.add(fun<SoundData*, sound, const std::string&>(&sound::newSoundData), "newSoundData");
+	chai.add(fun<std::shared_ptr<SoundData>, sound, const std::string&>(&sound::newSoundData), "newSoundData");
 
 	// Audio
 	chai.add(fun(&audio::play), "play");
-	chai.add(fun<SoundData*, audio, const std::string&, const std::string&>(&audio::newSource), "newSource");
-	chai.add(fun<SoundData*, audio, const std::string&>(&audio::newSource), "newSource");
+	chai.add(fun<std::shared_ptr<SoundData>, audio, const std::string&, const std::string&>(&audio::newSource), "newSource");
+	chai.add(fun<std::shared_ptr<SoundData>, audio, const std::string&>(&audio::newSource), "newSource");
 	chai.add(fun(&audio::getVolume), "getVolume");
 	chai.add(fun(&audio::setVolume), "setVolume");
 
