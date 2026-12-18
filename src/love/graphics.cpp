@@ -180,7 +180,26 @@ graphics& graphics::draw(Image* image, Quad quad, int x, int y) {
 }
 
 graphics& graphics::draw(Image* image, int x, int y, float r, float sx, float sy, float ox, float oy) {
-	if (image == NULL || !image->loaded()) {
+	if (image == NULL || !image->loaded() || sx == 0.0f || sy == 0.0f) {
+		return *this;
+	}
+
+	// pntr only draws positive scales, so a negative scale mirrors the image about the
+	// origin: flip it in place, draw it at the positive scale with the origin mirrored to
+	// match, then flip it back. Unrotated draws offset from the edge of the origin pixel,
+	// rotated draws pivot on its center, hence the extra pixel when rotated.
+	bool flipX = sx < 0.0f;
+	bool flipY = sy < 0.0f;
+	if (flipX || flipY) {
+		pntr_image* surface = image->surface;
+		float pivot = (r == 0.0f) ? 0.0f : 1.0f;
+		pntr_image_flip(surface, flipX, flipY);
+		draw(image, x, y, r,
+			flipX ? -sx : sx,
+			flipY ? -sy : sy,
+			flipX ? surface->width - pivot - ox : ox,
+			flipY ? surface->height - pivot - oy : oy);
+		pntr_image_flip(surface, flipX, flipY);
 		return *this;
 	}
 
