@@ -75,8 +75,15 @@ bool script::loadModule(const std::string& moduleName) {
 
 bool script::require(const std::string& moduleName) {
 	// Find what the cleansed module name is.
-	std::string noExtension = replaceString(replaceString(moduleName, ".chai", ""), ".lua", "");
-	std::string filename = replaceString(noExtension, ".", "/");
+	std::string filename = moduleName;
+	std::string extension = filename.substr(filename.find_last_of('.') + 1);
+	if (filename.find('.') != std::string::npos && (extension == "chai" || extension == "lua")) {
+		// Explicit file path, like "my.game.chai": only strip the extension.
+		filename.erase(filename.length() - extension.length() - 1);
+	} else if (filename.find('/') == std::string::npos) {
+		// Module name, like "lib.player": convert dots to slashes.
+		filename = replaceString(filename, ".", "/");
+	}
 
 	// Ensure we only load the script once.
 	if (std::find(m_requiremodules.begin(), m_requiremodules.end(), filename) != m_requiremodules.end()) {
