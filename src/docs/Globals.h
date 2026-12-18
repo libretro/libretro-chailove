@@ -64,7 +64,7 @@ class List {
  *
  * While love.filesystem.load will load and execute a module any number of times, the `require()` function will only load and execute any given module just one.
  *
- * @param module The name of the module to load. "." will be replaced by "/".
+ * @param module The name of the module to load. For module names, "." will be replaced by "/". File paths ending in ".chai", or containing "/", are loaded as-is.
  *
  * @return True if the module was loaded.
  *
