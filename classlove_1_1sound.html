@@ -47,7 +47,8 @@ $(function() {
 <div id="doc-content">
 <div class="header">
   <div class="summary">
-<a href="#pub-methods">Public Member Functions</a>  </div>
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Data Fields</a>  </div>
   <div class="headertitle"><div class="title">love::sound Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -59,21 +60,26 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a08a7f8dfa6539ff24e4f4e2de308d7aa" id="r_a08a7f8dfa6539ff24e4f4e2de308d7aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">Types::Audio::SoundData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08a7f8dfa6539ff24e4f4e2de308d7aa">newSoundData</a> (const std::string &amp;filename)</td></tr>
-<tr class="memdesc:a08a7f8dfa6539ff24e4f4e2de308d7aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new <a class="el" href="classSoundData.html" title="Contains audio samples that you can playback.">SoundData</a>.  <br /></td></tr>
+<tr class="memitem:a2bfe054234868f9d68caaeeb3886e456" id="r_a2bfe054234868f9d68caaeeb3886e456"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">Types::Audio::SoundData</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bfe054234868f9d68caaeeb3886e456">newSoundData</a> (const std::string &amp;filename)</td></tr>
+<tr class="memdesc:a2bfe054234868f9d68caaeeb3886e456"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new <a class="el" href="classSoundData.html" title="Contains audio samples that you can playback.">SoundData</a>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Data Fields</h2></td></tr>
+<tr class="memitem:abfdabf3321fa51d2df0ed3bb615b7422" id="r_abfdabf3321fa51d2df0ed3bb615b7422"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::shared_ptr&lt; <a class="el" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">Types::Audio::SoundData</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfdabf3321fa51d2df0ed3bb615b7422">sounds</a></td></tr>
+<tr class="memdesc:abfdabf3321fa51d2df0ed3bb615b7422"><td class="mdescLeft">&#160;</td><td class="mdescRight">The loaded sources.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>This module is responsible for decoding sound files. </p>
 <p>It can't play the sounds, see <a class="el" href="classlove_1_1audio.html" title="Provides an interface to output sound to the user&#39;s speakers.">love.audio</a> for that. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a08a7f8dfa6539ff24e4f4e2de308d7aa" name="a08a7f8dfa6539ff24e4f4e2de308d7aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a08a7f8dfa6539ff24e4f4e2de308d7aa">&#9670;&#160;</a></span>newSoundData()</h2>
+<a id="a2bfe054234868f9d68caaeeb3886e456" name="a2bfe054234868f9d68caaeeb3886e456"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bfe054234868f9d68caaeeb3886e456">&#9670;&#160;</a></span>newSoundData()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">Types::Audio::SoundData</a> * love::sound::newSoundData </td>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">Types::Audio::SoundData</a> &gt; love::sound::newSoundData </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
           <td></td>
@@ -92,22 +98,40 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A new <a class="el" href="classSoundData.html" title="Contains audio samples that you can playback.">SoundData</a> object, NULL if loading failed.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A new <a class="el" href="classSoundData.html" title="Contains audio samples that you can playback.">SoundData</a> object, NULL if loading failed. It is released once the script no longer references it and it has finished playing.</dd></dl>
 <div class="fragment"><div class="line">global boom</div>
 <div class="line">def load() {</div>
-<div class="line">  boom = <a class="code hl_namespace" href="namespacelove.html">love</a>.<a class="code hl_class" href="classlove_1_1sound.html">sound</a>.<a class="code hl_function" href="#a08a7f8dfa6539ff24e4f4e2de308d7aa">newSoundData</a>(<span class="stringliteral">&quot;boom.wav&quot;</span>)</div>
+<div class="line">  boom = <a class="code hl_namespace" href="namespacelove.html">love</a>.<a class="code hl_class" href="classlove_1_1sound.html">sound</a>.<a class="code hl_function" href="#a2bfe054234868f9d68caaeeb3886e456">newSoundData</a>(<span class="stringliteral">&quot;boom.wav&quot;</span>)</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line">def joystickpressed(<a class="code hl_class" href="classlove_1_1joystick.html">joystick</a>, button) {</div>
-<div class="line">  <a class="code hl_namespace" href="namespacelove.html">love</a>.<a class="code hl_class" href="classlove_1_1audio.html">audio</a>.<a class="code hl_function" href="classlove_1_1audio.html#a46b8191f382b949b26bfe4eb4d362c9f">play</a>(beat)</div>
+<div class="line">  <a class="code hl_namespace" href="namespacelove.html">love</a>.<a class="code hl_class" href="classlove_1_1audio.html">audio</a>.<a class="code hl_function" href="classlove_1_1audio.html#a46b8191f382b949b26bfe4eb4d362c9f">play</a>(boom)</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasslove_1_1audio_html"><div class="ttname"><a href="classlove_1_1audio.html">love::audio</a></div><div class="ttdoc">Provides an interface to output sound to the user&#39;s speakers.</div><div class="ttdef"><b>Definition</b> audio.h:16</div></div>
+<div class="ttc" id="aclasslove_1_1audio_html"><div class="ttname"><a href="classlove_1_1audio.html">love::audio</a></div><div class="ttdoc">Provides an interface to output sound to the user&#39;s speakers.</div><div class="ttdef"><b>Definition</b> audio.h:18</div></div>
 <div class="ttc" id="aclasslove_1_1audio_html_a46b8191f382b949b26bfe4eb4d362c9f"><div class="ttname"><a href="classlove_1_1audio.html#a46b8191f382b949b26bfe4eb4d362c9f">love::audio::play</a></div><div class="ttdeci">bool play(SoundData *soundData)</div><div class="ttdoc">Plays the specified sound.</div></div>
 <div class="ttc" id="aclasslove_1_1joystick_html"><div class="ttname"><a href="classlove_1_1joystick.html">love::joystick</a></div><div class="ttdoc">Provides an interface to connected joysticks.</div><div class="ttdef"><b>Definition</b> joystick.h:17</div></div>
-<div class="ttc" id="aclasslove_1_1sound_html"><div class="ttname"><a href="classlove_1_1sound.html">love::sound</a></div><div class="ttdoc">This module is responsible for decoding sound files.</div><div class="ttdef"><b>Definition</b> sound.h:13</div></div>
-<div class="ttc" id="aclasslove_1_1sound_html_a08a7f8dfa6539ff24e4f4e2de308d7aa"><div class="ttname"><a href="#a08a7f8dfa6539ff24e4f4e2de308d7aa">love::sound::newSoundData</a></div><div class="ttdeci">Types::Audio::SoundData * newSoundData(const std::string &amp;filename)</div><div class="ttdoc">Creates a new SoundData.</div></div>
-<div class="ttc" id="anamespacelove_html"><div class="ttname"><a href="namespacelove.html">love</a></div><div class="ttdoc">This covers all the modules available through ChaiLove.</div><div class="ttdef"><b>Definition</b> audio.h:9</div></div>
+<div class="ttc" id="aclasslove_1_1sound_html"><div class="ttname"><a href="classlove_1_1sound.html">love::sound</a></div><div class="ttdoc">This module is responsible for decoding sound files.</div><div class="ttdef"><b>Definition</b> sound.h:15</div></div>
+<div class="ttc" id="aclasslove_1_1sound_html_a2bfe054234868f9d68caaeeb3886e456"><div class="ttname"><a href="#a2bfe054234868f9d68caaeeb3886e456">love::sound::newSoundData</a></div><div class="ttdeci">std::shared_ptr&lt; Types::Audio::SoundData &gt; newSoundData(const std::string &amp;filename)</div><div class="ttdoc">Creates a new SoundData.</div></div>
+<div class="ttc" id="anamespacelove_html"><div class="ttname"><a href="namespacelove.html">love</a></div><div class="ttdoc">This covers all the modules available through ChaiLove.</div><div class="ttdef"><b>Definition</b> audio.h:11</div></div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="abfdabf3321fa51d2df0ed3bb615b7422" name="abfdabf3321fa51d2df0ed3bb615b7422"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfdabf3321fa51d2df0ed3bb615b7422">&#9670;&#160;</a></span>sounds</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::shared_ptr&lt;<a class="el" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">Types::Audio::SoundData</a>&gt; &gt; love::sound::sounds</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The loaded sources. </p>
+<p>Keeps sources alive while they play, even when the script has dropped them. </p>
+
 </div>
 </div>
 </div><!-- contents -->

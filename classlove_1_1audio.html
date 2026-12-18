@@ -61,8 +61,8 @@ $(function() {
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a46b8191f382b949b26bfe4eb4d362c9f" id="r_a46b8191f382b949b26bfe4eb4d362c9f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46b8191f382b949b26bfe4eb4d362c9f">play</a> (<a class="el" href="classSoundData.html">SoundData</a> *soundData)</td></tr>
 <tr class="memdesc:a46b8191f382b949b26bfe4eb4d362c9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays the specified sound.  <br /></td></tr>
-<tr class="memitem:af108baf6faa83b7908e470c96857d5e2" id="r_af108baf6faa83b7908e470c96857d5e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSoundData.html">SoundData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af108baf6faa83b7908e470c96857d5e2">newSource</a> (const std::string &amp;filename, const std::string &amp;type)</td></tr>
-<tr class="memdesc:af108baf6faa83b7908e470c96857d5e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new audio source from a file.  <br /></td></tr>
+<tr class="memitem:a2e186c9a13c9ac53c91a5526ac20c931" id="r_a2e186c9a13c9ac53c91a5526ac20c931"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classSoundData.html">SoundData</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e186c9a13c9ac53c91a5526ac20c931">newSource</a> (const std::string &amp;filename, const std::string &amp;type)</td></tr>
+<tr class="memdesc:a2e186c9a13c9ac53c91a5526ac20c931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new audio source from a file.  <br /></td></tr>
 <tr class="memitem:acdab01ce938c6952df7c254bcd897d07" id="r_acdab01ce938c6952df7c254bcd897d07"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acdab01ce938c6952df7c254bcd897d07">getVolume</a> ()</td></tr>
 <tr class="memdesc:acdab01ce938c6952df7c254bcd897d07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the master volume.  <br /></td></tr>
 <tr class="memitem:ae6eacd5ec90eea699e77c439fc46c7e7" id="r_ae6eacd5ec90eea699e77c439fc46c7e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlove_1_1audio.html">audio</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6eacd5ec90eea699e77c439fc46c7e7">setVolume</a> (float volume)</td></tr>
@@ -93,14 +93,14 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="af108baf6faa83b7908e470c96857d5e2" name="af108baf6faa83b7908e470c96857d5e2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af108baf6faa83b7908e470c96857d5e2">&#9670;&#160;</a></span>newSource()</h2>
+<a id="a2e186c9a13c9ac53c91a5526ac20c931" name="a2e186c9a13c9ac53c91a5526ac20c931"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e186c9a13c9ac53c91a5526ac20c931">&#9670;&#160;</a></span>newSource()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classSoundData.html">SoundData</a> * love::audio::newSource </td>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classSoundData.html">SoundData</a> &gt; love::audio::newSource </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
         </tr>
@@ -120,8 +120,9 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<p>Each call returns an independent source. Sources are released once the script no longer references them and they have finished playing, so it is safe to call this repeatedly, for example from update().</p>
 <dl class="section return"><dt>Returns</dt><dd>The new <a class="el" href="classSoundData.html" title="Contains audio samples that you can playback.">SoundData</a> if it loaded correctly, NULL otherwise.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="classlove_1_1sound.html#a08a7f8dfa6539ff24e4f4e2de308d7aa" title="Creates a new SoundData.">love.sound.newSoundData</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classlove_1_1sound.html#a2bfe054234868f9d68caaeeb3886e456" title="Creates a new SoundData.">love.sound.newSoundData</a> </dd></dl>
 
 </div>
 </div>

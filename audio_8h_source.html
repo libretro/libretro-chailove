@@ -52,41 +52,43 @@ $(function() {
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef SRC_LOVE_AUDIO_H_</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define SRC_LOVE_AUDIO_H_</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;Types/Audio/SoundData.h&quot;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;sound.h&quot;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">using </span><a class="code hl_class" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">love::Types::Audio::SoundData</a>;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;Types/Audio/SoundData.h&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;sound.h&quot;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="foldopen" id="foldopen00009" data-start="{" data-end="}">
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="namespacelove.html">    9</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelove.html">love</a> {</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
-<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html">   16</a></span><span class="keyword">class </span><a class="code hl_class" href="classlove_1_1audio.html">audio</a> {</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html#a46b8191f382b949b26bfe4eb4d362c9f">   25</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classlove_1_1audio.html#a46b8191f382b949b26bfe4eb4d362c9f">play</a>(<a class="code hl_class" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">SoundData</a>* soundData);</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html#af108baf6faa83b7908e470c96857d5e2">   37</a></span>    <a class="code hl_class" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">SoundData</a>* <a class="code hl_function" href="classlove_1_1audio.html#af108baf6faa83b7908e470c96857d5e2">newSource</a>(<span class="keyword">const</span> std::string&amp; filename, <span class="keyword">const</span> std::string&amp; type);</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_class" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">SoundData</a>* <a class="code hl_function" href="classlove_1_1audio.html#af108baf6faa83b7908e470c96857d5e2">newSource</a>(<span class="keyword">const</span> std::string&amp; filename);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html#acdab01ce938c6952df7c254bcd897d07">   47</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classlove_1_1audio.html#acdab01ce938c6952df7c254bcd897d07">getVolume</a>();</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html#ae6eacd5ec90eea699e77c439fc46c7e7">   58</a></span>    <a class="code hl_class" href="classlove_1_1audio.html">audio</a>&amp; <a class="code hl_function" href="classlove_1_1audio.html#ae6eacd5ec90eea699e77c439fc46c7e7">setVolume</a>(<span class="keywordtype">float</span> volume);</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">float</span> m_volume = 1.0f;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>};</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">using </span><a class="code hl_class" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">love::Types::Audio::SoundData</a>;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="foldopen" id="foldopen00011" data-start="{" data-end="}">
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="namespacelove.html">   11</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelove.html">love</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html">   18</a></span><span class="keyword">class </span><a class="code hl_class" href="classlove_1_1audio.html">audio</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html#a46b8191f382b949b26bfe4eb4d362c9f">   27</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classlove_1_1audio.html#a46b8191f382b949b26bfe4eb4d362c9f">play</a>(<a class="code hl_class" href="classlove_1_1Types_1_1Audio_1_1SoundData.html">SoundData</a>* soundData);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html#a2e186c9a13c9ac53c91a5526ac20c931">   43</a></span>    std::shared_ptr&lt;SoundData&gt; <a class="code hl_function" href="classlove_1_1audio.html#a2e186c9a13c9ac53c91a5526ac20c931">newSource</a>(<span class="keyword">const</span> std::string&amp; filename, <span class="keyword">const</span> std::string&amp; type);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    std::shared_ptr&lt;SoundData&gt; <a class="code hl_function" href="classlove_1_1audio.html#a2e186c9a13c9ac53c91a5526ac20c931">newSource</a>(<span class="keyword">const</span> std::string&amp; filename);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html#acdab01ce938c6952df7c254bcd897d07">   53</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classlove_1_1audio.html#acdab01ce938c6952df7c254bcd897d07">getVolume</a>();</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classlove_1_1audio.html#ae6eacd5ec90eea699e77c439fc46c7e7">   64</a></span>    <a class="code hl_class" href="classlove_1_1audio.html">audio</a>&amp; <a class="code hl_function" href="classlove_1_1audio.html#ae6eacd5ec90eea699e77c439fc46c7e7">setVolume</a>(<span class="keywordtype">float</span> volume);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">float</span> m_volume = 1.0f;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>};</div>
 </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>}  <span class="comment">// namespace love</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>}  <span class="comment">// namespace love</span></div>
 </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">#endif  </span><span class="comment">// SRC_LOVE_AUDIO_H_</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="preprocessor">#endif  </span><span class="comment">// SRC_LOVE_AUDIO_H_</span></div>
 <div class="ttc" id="aclasslove_1_1Types_1_1Audio_1_1SoundData_html"><div class="ttname"><a href="classlove_1_1Types_1_1Audio_1_1SoundData.html">love::Types::Audio::SoundData</a></div><div class="ttdoc">Contains audio samples that you can playback.</div><div class="ttdef"><b>Definition</b> SoundData.h:16</div></div>
-<div class="ttc" id="aclasslove_1_1audio_html"><div class="ttname"><a href="classlove_1_1audio.html">love::audio</a></div><div class="ttdoc">Provides an interface to output sound to the user&#39;s speakers.</div><div class="ttdef"><b>Definition</b> audio.h:16</div></div>
+<div class="ttc" id="aclasslove_1_1audio_html"><div class="ttname"><a href="classlove_1_1audio.html">love::audio</a></div><div class="ttdoc">Provides an interface to output sound to the user&#39;s speakers.</div><div class="ttdef"><b>Definition</b> audio.h:18</div></div>
+<div class="ttc" id="aclasslove_1_1audio_html_a2e186c9a13c9ac53c91a5526ac20c931"><div class="ttname"><a href="classlove_1_1audio.html#a2e186c9a13c9ac53c91a5526ac20c931">love::audio::newSource</a></div><div class="ttdeci">std::shared_ptr&lt; SoundData &gt; newSource(const std::string &amp;filename, const std::string &amp;type)</div><div class="ttdoc">Creates a new audio source from a file.</div></div>
 <div class="ttc" id="aclasslove_1_1audio_html_a46b8191f382b949b26bfe4eb4d362c9f"><div class="ttname"><a href="classlove_1_1audio.html#a46b8191f382b949b26bfe4eb4d362c9f">love::audio::play</a></div><div class="ttdeci">bool play(SoundData *soundData)</div><div class="ttdoc">Plays the specified sound.</div></div>
 <div class="ttc" id="aclasslove_1_1audio_html_acdab01ce938c6952df7c254bcd897d07"><div class="ttname"><a href="classlove_1_1audio.html#acdab01ce938c6952df7c254bcd897d07">love::audio::getVolume</a></div><div class="ttdeci">float getVolume()</div><div class="ttdoc">Returns the master volume.</div></div>
 <div class="ttc" id="aclasslove_1_1audio_html_ae6eacd5ec90eea699e77c439fc46c7e7"><div class="ttname"><a href="classlove_1_1audio.html#ae6eacd5ec90eea699e77c439fc46c7e7">love::audio::setVolume</a></div><div class="ttdeci">audio &amp; setVolume(float volume)</div><div class="ttdoc">Set the master volume.</div></div>
-<div class="ttc" id="aclasslove_1_1audio_html_af108baf6faa83b7908e470c96857d5e2"><div class="ttname"><a href="classlove_1_1audio.html#af108baf6faa83b7908e470c96857d5e2">love::audio::newSource</a></div><div class="ttdeci">SoundData * newSource(const std::string &amp;filename, const std::string &amp;type)</div><div class="ttdoc">Creates a new audio source from a file.</div></div>
-<div class="ttc" id="anamespacelove_html"><div class="ttname"><a href="namespacelove.html">love</a></div><div class="ttdoc">This covers all the modules available through ChaiLove.</div><div class="ttdef"><b>Definition</b> audio.h:9</div></div>
+<div class="ttc" id="anamespacelove_html"><div class="ttname"><a href="namespacelove.html">love</a></div><div class="ttdoc">This covers all the modules available through ChaiLove.</div><div class="ttdef"><b>Definition</b> audio.h:11</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
