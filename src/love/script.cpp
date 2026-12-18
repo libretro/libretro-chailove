@@ -197,6 +197,9 @@ void script::call(bool& has, const char* name, const std::function<void()>& func
 script::script(const std::string& file) {
 	ChaiLove* app = ChaiLove::getInstance();
 
+	// Make the script available while conf.chai and main.chai are evaluated.
+	app->script = this;
+
 	// Override some of the global Lua functions
 	// https://www.lua.org/manual/5.4/manual.html#6.1
 	chai.add(fun(&chailove_print), "print");
