@@ -112,7 +112,7 @@ void chailove_dofile(const std::string& filename) {
 	ChaiLove* chailove = ChaiLove::getInstance();
 	const std::string& contents = chailove->filesystem.read(filename);
 	if (!contents.empty()) {
-		chailove->script->evalString(contents, filename);
+		chailove->script->eval(contents, filename);
 	}
 	else {
 		pntr_app_log_ex(PNTR_APP_LOG_ERROR, "[ChaiLove] dofile() script is empty: %s", filename.c_str());
