@@ -123,10 +123,17 @@ void Event(pntr_app* app, pntr_app_event* event) {
         break;
 
         case PNTR_APP_EVENTTYPE_LOAD: {
-            // The state is NUL-terminated within the fixed-size buffer.
+            // save_size is the saved length, so the state may hold NUL bytes. States from before
+            // pntr_app recorded the length are the whole NUL-padded buffer.
             const char* data = reinterpret_cast<const char*>(event->save);
-            const char* end = reinterpret_cast<const char*>(memchr(data, '\0', event->save_size));
-            std::string loadData(data, end != NULL ? end - data : event->save_size);
+            size_t length = event->save_size;
+            if (length == PNTR_APP_SAVE_SIZE) {
+                const char* end = reinterpret_cast<const char*>(memchr(data, '\0', length));
+                if (end != NULL) {
+                    length = end - data;
+                }
+            }
+            std::string loadData(data, length);
 
             // Finally, load the string.
             chailove->loadstate(loadData);
@@ -136,20 +143,14 @@ void Event(pntr_app* app, pntr_app_event* event) {
         case PNTR_APP_EVENTTYPE_SAVE: {
             // Ask ChaiLove for save data.
             std::string state = chailove->savestate();
-            if (state.empty()) {
-                return;
-            }
-
-            // Leave room for the NUL terminator.
-            if (state.size() >= event->save_size) {
+            if (state.size() > event->save_size) {
                 pntr_app_log(PNTR_APP_LOG_ERROR, "[ChaiLove] savestate() data is too large for the save buffer");
-                return;
+                state.clear();
             }
 
-            // Save the information to the state data, zeroing the rest of the buffer.
-            char* save = reinterpret_cast<char*>(event->save);
-            std::copy(state.begin(), state.end(), save);
-            memset(save + state.size(), 0, event->save_size - state.size());
+            // The buffer arrives zeroed, so only copy the state and report its length.
+            std::copy(state.begin(), state.end(), reinterpret_cast<char*>(event->save));
+            event->save_size = state.size();
         }
         break;
 
