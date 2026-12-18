@@ -208,7 +208,16 @@ std::string filesystem::getGamePath(const std::string& archive) {
 	if (realDir == NULL) {
 		return "";
 	}
-	return std::string(realDir) + PHYSFS_getDirSeparator() + archive;
+
+	// Strip the mount point of the search path the file was found in, like "libretro/saves/".
+	std::string path = archive + "/";
+	path.erase(0, path.find_first_not_of('/'));
+	std::string mountPoint(PHYSFS_getMountPoint(realDir));
+	if (path.compare(0, mountPoint.length(), mountPoint) == 0) {
+		path.erase(0, mountPoint.length());
+	}
+	path.erase(path.find_last_not_of('/') + 1);
+	return std::string(realDir) + PHYSFS_getDirSeparator() + path;
 }
 
 bool filesystem::mount(const std::string& archive, const std::string& mountpoint, bool appendToPath) {
@@ -218,7 +227,22 @@ bool filesystem::mount(const std::string& archive, const std::string& mountpoint
 		pntr_app_log_ex(PNTR_APP_LOG_ERROR, "[ChaiLove] [filesystem] Cannot mount %s, as it is not in the game", archive.c_str());
 		return false;
 	}
-	return mountHost(path, mountpoint, appendToPath);
+	if (!isFile(archive) || PHYSFS_getMountPoint(path.c_str()) != NULL) {
+		return mountHost(path, mountpoint, appendToPath);
+	}
+
+	// Mount archive files through PhysFS, as they may be within another archive, like the .chailove package.
+	pntr_app_log_ex(PNTR_APP_LOG_INFO, "[ChaiLove] [filesystem] Mounting: %s as %s", archive.c_str(), mountpoint.c_str());
+	PHYSFS_File* file = openFile(archive);
+	if (file == NULL) {
+		return false;
+	}
+	if (PHYSFS_mountHandle(file, path.c_str(), mountpoint.c_str(), appendToPath ? 1 : 0) == 0) {
+		pntr_app_log_ex(PNTR_APP_LOG_ERROR, "[ChaiLove] [filesystem] Error mounting file '%s' as '%s': %s", archive.c_str(), mountpoint.c_str(), getLastError().c_str());
+		PHYSFS_close(file);
+		return false;
+	}
+	return true;
 }
 
 bool filesystem::mount(const void *data, unsigned int size, const std::string& mountpoint) {
@@ -249,21 +273,6 @@ bool filesystem::mountHost(const std::string& archive, const std::string& mountp
 		}
 		return true;
 	}
-
-	// TODO: Fix Mounting an internal file
-	// See if we're mounting a file.
-	// if (isFile(archive)) {
-	// 	// Mount using a handle instead, since we're doing another archive.
-	// 	PHYSFS_File* file = openFile(archive);
-	// 	if (file != NULL) {
-	// 		if (PHYSFS_mountHandle(file, archive.c_str(), mountpoint.c_str(), append) == 0) {
-	// 			pntr_app_log_ex(PNTR_APP_LOG_ERROR, "[ChaiLove] [filesystem] Error mounting file: %s", getLastError().c_str());
-	// 			return false;
-	// 		}
-	// 		return true;
-	// 	}
-	// 	return false;
-	// }
 
 	// Check if we're mounting a directory.
 	int returnVal = PHYSFS_mount(archive.c_str(), mountpoint.c_str(), append);
