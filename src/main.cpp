@@ -123,7 +123,7 @@ void Event(pntr_app* app, pntr_app_event* event) {
         break;
 
         case PNTR_APP_EVENTTYPE_LOAD: {
-            // The state is NUL-terminated within the fixed-size buffer.
+            // save_size is the saved length. Older states are NUL-terminated within the whole buffer.
             const char* data = reinterpret_cast<const char*>(event->save);
             const char* end = reinterpret_cast<const char*>(memchr(data, '\0', event->save_size));
             std::string loadData(data, end != NULL ? end - data : event->save_size);
@@ -140,16 +140,14 @@ void Event(pntr_app* app, pntr_app_event* event) {
                 return;
             }
 
-            // Leave room for the NUL terminator.
-            if (state.size() >= event->save_size) {
+            if (state.size() > event->save_size) {
                 pntr_app_log(PNTR_APP_LOG_ERROR, "[ChaiLove] savestate() data is too large for the save buffer");
                 return;
             }
 
-            // Save the information to the state data, zeroing the rest of the buffer.
-            char* save = reinterpret_cast<char*>(event->save);
-            std::copy(state.begin(), state.end(), save);
-            memset(save + state.size(), 0, event->save_size - state.size());
+            // The buffer arrives zeroed, so only copy the state and report its length.
+            std::copy(state.begin(), state.end(), reinterpret_cast<char*>(event->save));
+            event->save_size = state.size();
         }
         break;
 
