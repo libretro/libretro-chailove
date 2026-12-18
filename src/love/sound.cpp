@@ -1,3 +1,4 @@
+#include <memory>
 #include <vector>
 #include <string>
 #include "sound.h"
@@ -28,10 +29,9 @@ bool sound::isLoaded() {
 }
 
 void sound::unload() {
-	for(std::vector<SoundData*>::iterator it = sounds.begin(); it != sounds.end(); ++it) {
-		if (*it != NULL) {
-			delete *it;
-		}
+	// Unload explicitly, in case anything still holds a reference to a source.
+	for (const std::shared_ptr<SoundData>& sound : sounds) {
+		sound->unload();
 	}
 	sounds.clear();
 
@@ -39,7 +39,7 @@ void sound::unload() {
 	app = NULL;
 }
 
-SoundData* sound::newSoundData(const std::string& filename) {
+std::shared_ptr<SoundData> sound::newSoundData(const std::string& filename) {
 	return ChaiLove::getInstance()->audio.newSource(filename);
 }
 

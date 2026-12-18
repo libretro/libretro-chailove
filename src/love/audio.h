@@ -1,6 +1,8 @@
 #ifndef SRC_LOVE_AUDIO_H_
 #define SRC_LOVE_AUDIO_H_
 
+#include <memory>
+#include <string>
 #include "Types/Audio/SoundData.h"
 #include "sound.h"
 
@@ -30,12 +32,16 @@ class audio {
 	 * @param filename The .wav file to load.
 	 * @param type ("static") The type of audio source to load ("static", "stream"). Optional.
 	 *
+	 * Each call returns an independent source. Sources are released once the
+	 * script no longer references them and they have finished playing, so it
+	 * is safe to call this repeatedly, for example from update().
+	 *
 	 * @return The new SoundData if it loaded correctly, NULL otherwise.
 	 *
 	 * @see love.sound.newSoundData
 	 */
-	SoundData* newSource(const std::string& filename, const std::string& type);
-	SoundData* newSource(const std::string& filename);
+	std::shared_ptr<SoundData> newSource(const std::string& filename, const std::string& type);
+	std::shared_ptr<SoundData> newSource(const std::string& filename);
 
 	/**
 	 * Returns the master volume.
