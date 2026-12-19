@@ -14,8 +14,16 @@ FLAGS += -Wfatal-errors
 # pntr
 FLAGS += -I$(CORE_DIR)/vendor/pntr
 FLAGS += -I$(CORE_DIR)/vendor/pntr_app/include
+# Every source file shares the same pntr configuration.
 FLAGS += \
+	-DPNTR_PIXELFORMAT_ARGB \
 	-DPNTR_ENABLE_VARGS \
+	-DPNTR_ENABLE_TTF \
+	-DPNTR_ENABLE_MATH \
+	-DPNTR_ENABLE_JPEG \
+	-DPNTR_NO_STDIO \
+	-DPNTR_NO_SAVE_IMAGE \
+	-DPNTR_APP_LOG_EX_STRING_LENGTH=1024 \
 	-D__LIBRETRO__
 
 # pntr_physfs
