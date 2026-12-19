@@ -185,7 +185,9 @@ else ifeq ($(platform), orbis)
 	CC = clang
 	CXX = clang++
 	AR = orbis-ar
-	PLATFORM_DEFINES += -DORBIS -isysroot $(ORBISDEV)
+	# The same target and headers as RetroArch's Makefile.orbis, including its libc++.
+	PLATFORM_DEFINES += --target=x86_64-scei-ps4 -DORBIS -D__ORBIS__ -D__PS4__ -D_BSD_SOURCE
+	PLATFORM_DEFINES += -isysroot $(ORBISDEV) -I$(ORBISDEV)/usr/include -I$(ORBISDEV)/usr/include/c++/v1 -I$(ORBISDEV)/usr/include/orbis
 	STATIC_LINKING=1
 
 # CTR(3DS)
