@@ -19,7 +19,7 @@ bool Image::loaded() {
 }
 
 bool Image::loadFromRW(const unsigned char* data, unsigned int size) {
-	surface = pntr_load_image_from_memory(PNTR_IMAGE_TYPE_PNG, data, size);
+	surface = pntr_load_image_from_memory(PNTR_IMAGE_TYPE_UNKNOWN, data, size);
 
 	if (!loaded()) {
 		const char* errorChar = pntr_get_error();

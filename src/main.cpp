@@ -9,11 +9,8 @@ void libretro_chailove_pntr_set_error(int error);
 #define PNTR_PHYSFS_IMPLEMENTATION
 #include "pntr_physfs.h"
 
+// The rest of the pntr configuration is in Makefile.common.
 #define PNTR_APP_IMPLEMENTATION
-#define PNTR_ENABLE_TTF
-#define PNTR_ENABLE_MATH
-#define PNTR_NO_STDIO
-#define PNTR_NO_SAVE_IMAGE
 // Room for the string from savestate(). RetroArch keeps one of these for each rewind step.
 #define PNTR_APP_SAVE_SIZE 65536
 #include "pntr_app.h"
