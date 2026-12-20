@@ -84,9 +84,14 @@ ifneq ($(STATIC_LINKING), 1)
     SOURCES_C += $(CORE_DIR)/vendor/libretro-common/utils/md5.c
 endif
 
-ifeq ($(platform), ctr)
+# RetroArch for these only has the audio mixer with HAVE_AUDIOMIXER, so bring our own.
+ifneq ($(filter ctr orbis,$(platform)),)
      SOURCES_C += $(CORE_DIR)/vendor/libretro-common/audio/audio_mix.c \
        $(CORE_DIR)/vendor/libretro-common/audio/audio_mixer.c
+endif
+
+ifeq ($(platform), orbis)
+     SOURCES_C += $(CORE_DIR)/src/compat/orbis.c
 endif
 
 ifeq ($(platform), emscripten)
