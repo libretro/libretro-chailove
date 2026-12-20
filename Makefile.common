@@ -90,8 +90,13 @@ ifneq ($(filter ctr orbis,$(platform)),)
        $(CORE_DIR)/vendor/libretro-common/audio/audio_mixer.c
 endif
 
+# RetroArch for PS4 has an older rwav without what audio_mixer needs, so bring
+# our own, renamed so it doesn't collide with RetroArch's.
 ifeq ($(platform), orbis)
-     SOURCES_C += $(CORE_DIR)/src/compat/orbis.c
+     SOURCES_C += $(CORE_DIR)/vendor/libretro-common/formats/wav/rwav.c
+     RWAV_FUNCTIONS := rwav_init rwav_iterate rwav_load rwav_free rwav_parse \
+       rwav_decode_s16 rwav_decode_s16_at rwav_frame_extent
+     FLAGS += $(foreach f,$(RWAV_FUNCTIONS),-D$(f)=chailove_$(f))
 endif
 
 ifeq ($(platform), emscripten)
