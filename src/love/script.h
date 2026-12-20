@@ -6,6 +6,12 @@
 #include "config.h"
 #include "Types/Input/Joystick.h"
 
+#include <chaiscript/chaiscript_defines.hpp>
+#ifdef __DJGPP__
+// DJGPP's libstdc++ has no std::wstring_convert, which ChaiScript only needs to
+// parse UTF-16 and UTF-32 scripts. ChaiLove only parses UTF-8.
+#undef CHAISCRIPT_UTF16_UTF32
+#endif
 #include <chaiscript/chaiscript.hpp>
 
 // TODO(RobLoach): Fix Chai loading with the Standard Library.

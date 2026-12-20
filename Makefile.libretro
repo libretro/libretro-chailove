@@ -188,6 +188,8 @@ else ifeq ($(platform), orbis)
 	# The same target and headers as RetroArch's Makefile.orbis, including its libc++.
 	PLATFORM_DEFINES += --target=x86_64-scei-ps4 -DORBIS -D__ORBIS__ -D__PS4__ -D_BSD_SOURCE
 	PLATFORM_DEFINES += -isysroot $(ORBISDEV) -I$(ORBISDEV)/usr/include -I$(ORBISDEV)/usr/include/c++/v1 -I$(ORBISDEV)/usr/include/orbis
+	# The PS4 target turns them off by default, and ChaiScript needs both.
+	CXXFLAGS += -fexceptions -frtti
 	STATIC_LINKING=1
 
 # CTR(3DS)
