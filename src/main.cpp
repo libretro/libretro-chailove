@@ -1,7 +1,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "libretro.h"
-#define PROJECT_VERSION "2.1.0"
+#define PROJECT_VERSION "2.2.0"
 
 #ifdef __ORBIS__
 // The PS4 libc++ calls isascii(), which the PS4 libc lacks. It's defined here,
