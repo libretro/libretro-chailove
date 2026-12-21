@@ -3,6 +3,16 @@
 #include "libretro.h"
 #define PROJECT_VERSION "2.1.0"
 
+#ifdef __ORBIS__
+// The PS4 libc++ calls isascii(), which the PS4 libc lacks. It's defined here,
+// rather than in its own file, so the linker always pulls it in.
+#include <ctype.h>
+#undef isascii
+extern "C" int isascii(int c) {
+    return (c & ~0x7f) == 0;
+}
+#endif
+
 void libretro_chailove_pntr_set_error(int error);
 #define PNTR_SET_ERROR libretro_chailove_pntr_set_error
 
